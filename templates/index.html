@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered Quotes Recommendation Chatbot – Get inspiring, motivational, funny, love, and success quotes instantly.">
+    <title>Quotes Bot – AI Quote Recommender</title>
+
+    <!-- Google Fonts – Inter for clean modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ========== Animated Background ========== -->
+    <div class="bg-gradient"></div>
+
+    <!-- ========== Chat Container ========== -->
+    <div class="chat-container" id="chatContainer">
+
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-avatar">
+                <span class="avatar-icon">💬</span>
+            </div>
+            <div class="header-info">
+                <h1>Quotes Bot</h1>
+                <p class="status-text"><span class="status-dot"></span> Online</p>
+            </div>
+        </header>
+
+        <!-- Messages Area -->
+        <main class="chat-messages" id="chatMessages">
+            <!-- Welcome message from bot -->
+            <div class="message bot-message fade-in">
+                <div class="message-avatar">🤖</div>
+                <div class="message-bubble">
+                    <p>Hello! 👋 I'm your <strong>Quotes Bot</strong>. I can recommend quotes for <strong>motivation</strong>, <strong>success</strong>, <strong>love</strong>, <strong>inspiration</strong>, or even something <strong>funny</strong>.</p>
+                    <p>What are you in the mood for?</p>
+                    <span class="message-time" id="welcomeTime"></span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="chat-input-area">
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Type your message..."
+                    autocomplete="off"
+                    aria-label="Chat message input"
+                >
+                <button id="sendBtn" aria-label="Send message" title="Send">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

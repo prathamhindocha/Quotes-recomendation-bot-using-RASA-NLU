@@ -1,0 +1,100 @@
+# ============================================================
+# Rules – Quotes Recommendation Chatbot
+# ============================================================
+# Deterministic rules for simple interactions that should
+# always produce the same response regardless of context.
+
+version: "3.1"
+
+rules:
+
+# ---- Always respond to greetings ----
+- rule: Respond to greeting
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+# ---- Always respond to goodbye ----
+- rule: Respond to goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ---- Always respond to help requests ----
+- rule: Respond to help request
+  steps:
+    - intent: ask_help
+    - action: utter_ask_help
+
+# ---- Trigger custom action for motivation quotes ----
+- rule: Recommend motivation quote
+  steps:
+    - intent: motivation
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+# ---- Trigger custom action for inspiration quotes ----
+- rule: Recommend inspiration quote
+  steps:
+    - intent: inspiration
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+# ---- Trigger custom action for love quotes ----
+- rule: Recommend love quote
+  steps:
+    - intent: love
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+# ---- Trigger custom action for funny quotes ----
+- rule: Recommend funny quote
+  steps:
+    - intent: funny
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+# ---- Trigger custom action for success quotes ----
+- rule: Recommend success quote
+  steps:
+    - intent: success
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+# ---- When user wants another quote, repeat last category ----
+- rule: User affirms for another quote
+  steps:
+    - intent: affirm
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+# ---- When user declines another quote ----
+- rule: User denies another quote
+  steps:
+    - intent: deny
+    - action: utter_no_problem
+
+# ---- Sentiment-based rules ----
+- rule: Recommend quote when user is sad
+  steps:
+    - intent: sad
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+- rule: Recommend quote when user is stressed
+  steps:
+    - intent: stressed
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+- rule: Recommend quote when user is demotivated
+  steps:
+    - intent: demotivated
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+- rule: Recommend quote when user is tired
+  steps:
+    - intent: tired
+    - action: action_recommend_quote
+    - action: utter_ask_another

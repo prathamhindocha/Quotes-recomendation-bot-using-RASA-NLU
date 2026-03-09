@@ -1,0 +1,286 @@
+# ============================================================
+# NLU Training Data – Quotes Recommendation Chatbot
+# ============================================================
+# Each intent has 15+ diverse training examples to ensure
+# robust classification across varied user inputs.
+
+version: "3.1"
+
+nlu:
+
+# ---- Greeting Intent ----
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hi there
+    - good morning
+    - good evening
+    - good afternoon
+    - hey there
+    - what's up
+    - howdy
+    - hola
+    - greetings
+    - sup
+    - yo
+    - hey bot
+    - hello bot
+    - hi bot
+
+# ---- Motivation Intent ----
+- intent: motivation
+  examples: |
+    - I need motivation
+    - motivate me
+    - give me a motivational quote
+    - I need a push
+    - tell me something motivational
+    - I'm feeling lazy
+    - I need some motivation right now
+    - can you motivate me
+    - share a motivation quote
+    - I feel unmotivated
+    - I lack motivation today
+    - help me get motivated
+    - give me some motivation
+    - I want to feel motivated
+    - motivation please
+    - some motivation would be nice
+    - I'm not feeling motivated
+    - can you share something to motivate me
+
+# ---- Inspiration Intent ----
+- intent: inspiration
+  examples: |
+    - inspire me
+    - I need inspiration
+    - give me an inspirational quote
+    - share something inspiring
+    - I need to be inspired
+    - tell me something inspiring
+    - can you inspire me
+    - I want an inspiration quote
+    - inspirational quote please
+    - I could use some inspiration
+    - give me inspiration
+    - I want to feel inspired
+    - share an inspiring thought
+    - something inspirational please
+    - help me feel inspired
+    - I need some inspiration today
+    - any inspiration for me
+
+# ---- Love Intent ----
+- intent: love
+  examples: |
+    - give me a love quote
+    - I want a love quote
+    - tell me something about love
+    - share a romantic quote
+    - love quote please
+    - I need a love quote
+    - something about love
+    - tell me about love
+    - share something romantic
+    - I want to hear about love
+    - romance quote
+    - give me a romantic quote
+    - can you share a love quote
+    - love quotes
+    - something lovely please
+    - I feel romantic
+    - a quote about love please
+
+# ---- Funny Intent ----
+- intent: funny
+  examples: |
+    - tell me something funny
+    - make me laugh
+    - I need a funny quote
+    - give me a humor quote
+    - share something funny
+    - I want to laugh
+    - funny quote please
+    - tell me a joke quote
+    - humor me
+    - something humorous
+    - give me a witty quote
+    - I need some humor
+    - make me smile
+    - can you be funny
+    - share a humorous quote
+    - I want something funny
+    - lighten my mood
+    - a funny quote please
+
+# ---- Success Intent ----
+- intent: success
+  examples: |
+    - give me a success quote
+    - I want a quote about success
+    - tell me about success
+    - share a success quote
+    - success quote please
+    - I need success motivation
+    - something about success
+    - how to be successful
+    - give me quotes on success
+    - inspire me about success
+    - I want to succeed
+    - tell me something about achieving success
+    - share something about winning
+    - achievement quotes
+    - I need a quote about achievement
+    - quotes on success please
+    - success inspiration
+
+# ---- Goodbye Intent ----
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - see ya
+    - take care
+    - bye bye
+    - talk to you later
+    - good night
+    - gotta go
+    - catch you later
+    - I'm leaving
+    - peace out
+    - until next time
+    - later
+    - have a good day
+    - thanks bye
+    - ok bye
+
+# ---- Ask Help Intent ----
+- intent: ask_help
+  examples: |
+    - help
+    - help me
+    - what can you do
+    - what do you do
+    - how can you help me
+    - what are your features
+    - what quotes do you have
+    - show me what you can do
+    - I need help
+    - can you help me
+    - what categories do you have
+    - what topics are available
+    - tell me what you offer
+    - how does this work
+    - guide me
+    - what kind of quotes can you give
+    - show me your options
+
+# ---- Affirm Intent ----
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - sure
+    - of course
+    - yes please
+    - yep
+    - absolutely
+    - definitely
+    - sure thing
+    - yes I would
+    - go ahead
+    - okay yes
+    - yes do it
+    - certainly
+    - that would be great
+    - yes another one
+    - yeah why not
+    - okay
+
+# ---- Deny Intent ----
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - no thanks
+    - not really
+    - I'm good
+    - no thank you
+    - nah
+    - I don't want that
+    - not now
+    - not interested
+    - no I'm fine
+    - that's enough
+    - I'm okay
+    - maybe later
+    - thanks but no
+    - not at this time
+    - I'll pass
+
+# ---- Sad Intent (maps → inspiration) ----
+- intent: sad
+  examples: |
+    - I feel very sad today
+    - I am feeling sad
+    - I'm really down right now
+    - I feel so low
+    - I'm heartbroken
+    - I feel empty inside
+    - nothing feels right today
+    - I'm going through a rough time
+    - I feel like crying
+    - everything makes me sad
+    - I feel blue
+    - I'm not happy at all
+
+# ---- Stressed Intent (maps → motivation) ----
+- intent: stressed
+  examples: |
+    - I'm stressed
+    - I feel so stressed out
+    - I'm under a lot of pressure
+    - work is stressing me out
+    - I'm feeling overwhelmed
+    - everything is so stressful
+    - I can't handle the stress
+    - I'm burning out
+    - I feel anxious and stressed
+    - the pressure is too much
+    - I need to de-stress
+    - stress is killing me
+
+# ---- Demotivated Intent (maps → motivation) ----
+- intent: demotivated
+  examples: |
+    - I feel demotivated
+    - I have no motivation left
+    - I feel like giving up
+    - I don't feel like doing anything
+    - I've lost all motivation
+    - I can't seem to get started
+    - nothing excites me anymore
+    - I feel stuck and demotivated
+    - why should I even try
+    - I feel hopeless about my goals
+    - I'm losing my drive
+    - I feel completely unmotivated today
+
+# ---- Tired Intent (maps → inspiration) ----
+- intent: tired
+  examples: |
+    - I'm exhausted
+    - I feel so tired
+    - I'm completely drained
+    - I have no energy left
+    - I'm burnt out
+    - I feel fatigued
+    - I can barely keep going
+    - I'm running on empty
+    - I feel worn out
+    - I'm so tired of everything
+    - I need rest but can't stop
+    - I feel mentally exhausted

@@ -1,0 +1,34 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# ---- Virtual Environment ----
+venv/
+env/
+.venv/
+
+# ---- Rasa ----
+models/
+.rasa/
+
+# ---- IDE / Editor ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---- Environment Variables ----
+.env
+*.env
+
+# ---- Logs ----
+*.log

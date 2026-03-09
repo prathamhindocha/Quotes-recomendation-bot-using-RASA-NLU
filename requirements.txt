@@ -1,0 +1,10 @@
+# ============================================================
+# Dependencies – Quotes Recommendation Chatbot
+# ============================================================
+# Install with: pip install -r requirements.txt
+
+rasa>=3.6.0,<4.0.0
+rasa-sdk>=3.6.0,<4.0.0
+flask>=3.0.0
+flask-cors>=4.0.0
+requests>=2.31.0

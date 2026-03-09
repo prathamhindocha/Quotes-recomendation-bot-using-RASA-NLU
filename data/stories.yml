@@ -1,0 +1,143 @@
+# ============================================================
+# Stories – Quotes Recommendation Chatbot
+# ============================================================
+# Multi-turn conversation paths that teach the dialogue model
+# how to manage conversation flow.
+
+version: "3.1"
+
+stories:
+
+# ---- Simple greet → request quote → affirm → get another ----
+- story: greet then motivation then affirm
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: motivation
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: affirm
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+- story: greet then inspiration then affirm
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: inspiration
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: affirm
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+- story: greet then love then deny
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: love
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: deny
+    - action: utter_no_problem
+
+- story: greet then funny then deny
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: funny
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: deny
+    - action: utter_no_problem
+
+- story: greet then success then affirm then deny
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: success
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: affirm
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: deny
+    - action: utter_no_problem
+
+# ---- Direct quote request without greeting ----
+- story: direct motivation then goodbye
+  steps:
+    - intent: motivation
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: deny
+    - action: utter_no_problem
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: direct inspiration then goodbye
+  steps:
+    - intent: inspiration
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: deny
+    - action: utter_no_problem
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ---- Help flow ----
+- story: ask help then request quote
+  steps:
+    - intent: ask_help
+    - action: utter_ask_help
+    - intent: motivation
+    - action: action_recommend_quote
+    - action: utter_ask_another
+
+# ---- Multiple affirm rounds ----
+- story: motivation with multiple affirms
+  steps:
+    - intent: motivation
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: affirm
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: affirm
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: deny
+    - action: utter_no_problem
+
+# ---- Sentiment-based flows ----
+- story: user is sad then affirm
+  steps:
+    - intent: sad
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: affirm
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: deny
+    - action: utter_no_problem
+
+- story: user is stressed then goodbye
+  steps:
+    - intent: stressed
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: deny
+    - action: utter_no_problem
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: user is tired then affirm then goodbye
+  steps:
+    - intent: tired
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: affirm
+    - action: action_recommend_quote
+    - action: utter_ask_another
+    - intent: goodbye
+    - action: utter_goodbye

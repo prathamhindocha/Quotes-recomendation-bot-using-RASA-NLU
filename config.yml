@@ -1,0 +1,64 @@
+# ============================================================
+# Rasa Configuration – Quotes Recommendation Chatbot
+# ============================================================
+# This file defines the NLU pipeline and dialogue management
+# policies used to train the chatbot model.
+
+recipe: default.v1
+
+# ---- Language ----
+language: en
+
+# ---- NLU Pipeline ----
+# Processes raw text -> tokens -> features -> intent classification
+pipeline:
+  # Splits text on whitespace to create tokens
+- name: WhitespaceTokenizer
+
+  # Detects regex patterns (helps with entity extraction)
+- name: RegexFeaturizer
+
+  # Adds lexical and syntactic features (POS-like)
+- name: LexicalSyntacticFeaturizer
+
+  # Bag-of-words representation of tokens
+- name: CountVectorsFeaturizer
+
+  # Character n-gram features for robustness against typos
+- name: CountVectorsFeaturizer
+  analyzer: char_wb
+  min_ngram: 1
+  max_ngram: 4
+
+  # DIET: Dual Intent and Entity Transformer – the core classifier
+- name: DIETClassifier
+  epochs: 100
+  constrain_similarities: true
+
+  # Triggers a fallback intent when confidence is too low
+- name: FallbackClassifier
+  threshold: 0.3
+  ambiguity_threshold: 0.1
+
+  # Extracts entity values from lookup tables / synonyms
+- name: EntitySynonymMapper
+
+# ---- Dialogue Policies ----
+# Determine the next action based on conversation history
+policies:
+  # Memorizes exact conversation paths from stories
+- name: MemoizationPolicy
+  max_history: 5
+
+  # Enforces deterministic rules (greet, goodbye, etc.)
+- name: RulePolicy
+  core_fallback_threshold: 0.4
+  core_fallback_action_name: action_default_fallback
+  enable_fallback_prediction: true
+
+  # Transformer Embedding Dialogue – learns generalised patterns
+- name: TEDPolicy
+  max_history: 5
+  epochs: 100
+  constrain_similarities: true
+assistant_id: 20260310-010621-stale-formula

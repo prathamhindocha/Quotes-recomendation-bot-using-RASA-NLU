@@ -1,0 +1,8 @@
+# ============================================================
+# Endpoints – Quotes Recommendation Chatbot
+# ============================================================
+# Configures external services that Rasa connects to.
+
+# Action server endpoint (runs custom actions like action_recommend_quote)
+action_endpoint:
+  url: "http://localhost:5055/webhook"

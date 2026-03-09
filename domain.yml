@@ -1,0 +1,77 @@
+# ============================================================
+# Domain – Quotes Recommendation Chatbot
+# ============================================================
+# Defines the universe of the chatbot: intents, slots,
+# responses, and actions it can use.
+
+version: "3.1"
+
+# ---- Intents the bot can recognise ----
+intents:
+  - greet
+  - goodbye
+  - motivation
+  - inspiration
+  - love
+  - funny
+  - success
+  - ask_help
+  - affirm
+  - deny
+  # Sentiment-based intents (auto-mapped to categories)
+  - sad
+  - stressed
+  - demotivated
+  - tired
+
+# ---- Slots (memory) ----
+slots:
+  quote_category:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+  last_quote:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+# ---- Responses ----
+responses:
+  # Greeting
+  utter_greet:
+    - text: "Hello! 👋 I'm your Quotes Bot. I can recommend quotes for **motivation**, **success**, **love**, **inspiration**, or even something **funny**. What are you in the mood for?"
+    - text: "Hey there! 😊 Looking for the perfect quote? Just tell me the vibe — motivation, love, success, inspiration, or humor!"
+    - text: "Hi! Welcome to the Quotes Chatbot! 🌟 Ask me for quotes on motivation, inspiration, love, success, or humor."
+
+  # Goodbye
+  utter_goodbye:
+    - text: "Goodbye! Stay inspired and keep going! 🚀"
+    - text: "See you later! Remember — the best time to start is now. ✨"
+    - text: "Bye! Hope those quotes brightened your day! 🌈"
+
+  # Help
+  utter_ask_help:
+    - text: "I can share quotes on:\n• **Motivation** 💪\n• **Inspiration** ✨\n• **Love** ❤️\n• **Success** 🏆\n• **Funny** 😂\n\nJust type a category or say something like \"I need motivation\"!"
+
+  # Ask if user wants another quote
+  utter_ask_another:
+    - text: "Would you like another quote? 😊"
+    - text: "Want me to share another one?"
+    - text: "Shall I give you one more quote?"
+
+  # When user declines another quote
+  utter_no_problem:
+    - text: "No problem! Let me know if you need anything else. 😊"
+    - text: "Alright! I'm here whenever you need more inspiration."
+    - text: "Sure thing! Feel free to ask anytime. 🌟"
+
+# ---- Actions ----
+actions:
+  - action_recommend_quote
+
+# ---- Session configuration ----
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
